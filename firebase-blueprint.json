@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Represents an individual design project uploaded in the studio portfolio.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The custom title of the design project."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["logo", "banner", "business-card", "social-media", "flyer"],
+          "description": "The category classification."
+        },
+        "emoji": {
+          "type": "string",
+          "description": "Fallback visual icon representing the project."
+        },
+        "imgUrl": {
+          "type": "string",
+          "description": "Storage URL or fallback Base64 data of the template image."
+        },
+        "desc": {
+          "type": "string",
+          "description": "Short explanation detailing the item goals."
+        },
+        "tools": {
+          "type": "string",
+          "description": "Design software used, like Adobe Illustrator and Photoshop."
+        },
+        "views": {
+          "type": "integer",
+          "description": "Aggregated visitor viewing metrics."
+        },
+        "likes": {
+          "type": "integer",
+          "description": "Reaction count given by registered visitors."
+        },
+        "popular": {
+          "type": "boolean",
+          "description": "True if marked as spotlight design item."
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "True if published on portfolio gallery."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server side registration time."
+        }
+      },
+      "required": ["title", "category", "visible", "createdAt"]
+    },
+    "UserMessage": {
+      "title": "UserMessage",
+      "description": "Inquiries, support comments, or custom design request log entries.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the contact person."
+        },
+        "email": {
+          "type": "string",
+          "description": "Contact email address."
+        },
+        "service": {
+          "type": "string",
+          "description": "Requested design service classification category."
+        },
+        "msg": {
+          "type": "string",
+          "description": "Comprehensive message describing custom request scope."
+        },
+        "userEmail": {
+          "type": "string",
+          "description": "Email of the authenticated sender."
+        },
+        "time": {
+          "type": "string",
+          "description": "Locally formatted text representation of timestamp."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        }
+      },
+      "required": ["name", "msg"]
+    },
+    "UserLikes": {
+      "title": "UserLikes",
+      "description": "Collection of documents mapping unique liked project IDs per authenticated visitor.",
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "List of liked portfolio item IDs."
+        }
+      },
+      "required": ["items"]
+    },
+    "StudioSettings": {
+      "title": "StudioSettings",
+      "description": "Dynamic configurations managing the studio visual brand, availability and active metrics.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Core designer displayName."
+        },
+        "studio": {
+          "type": "string",
+          "description": "Branding studio trading name."
+        },
+        "wa": {
+          "type": "string",
+          "description": "WhatsApp contact connection code."
+        },
+        "location": {
+          "type": "string",
+          "description": "Country where the creator operates."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Availability status toggle badge state."
+        }
+      },
+      "required": ["name", "studio", "wa"]
+    }
+  },
+  "firestore": {
+    "portfolio": {
+      "schema": "PortfolioItem",
+      "description": "Active portfolio archives displayed to the public."
+    },
+    "messages": {
+      "schema": "UserMessage",
+      "description": "Client feedback messages and inquiries log collection."
+    },
+    "settings": {
+      "schema": "StudioSettings",
+      "description": "Global custom agency brand preferences."
+    },
+    "users/{userId}/data/liked": {
+      "schema": "UserLikes",
+      "description": "Collection of liked items for registered users."
+    }
+  }
+}

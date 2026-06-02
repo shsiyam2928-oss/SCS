@@ -1,0 +1,6 @@
+{
+  "name": "Sanowar Creative Studio",
+  "description": "Secure, high-end creative portfolio platform featuring administrative controls, client feedback logs, responsive project listings, custom-themed UI, and seamless WhatsApp ordering integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
